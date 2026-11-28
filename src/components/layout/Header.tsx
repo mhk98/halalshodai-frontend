@@ -37,6 +37,7 @@ export default function Header({ lang, settings, categories }: { lang: Lang; set
             <SearchBox />
           </div>
           <HeaderActions />
+          <LangSwitcher variant="toggle" className="hidden sm:flex" />
           <MobileMenu categories={categories} variant="more" />
         </div>
         <div className="container pb-3 md:hidden">
@@ -64,9 +65,6 @@ export default function Header({ lang, settings, categories }: { lang: Lang; set
               )}
             </li>
           ))}
-          <li className="ml-auto">
-            <LangSwitcher className="rounded-md px-3 py-2 text-sm text-white/80" />
-          </li>
         </ul>
       </nav>
     </header>

@@ -14,7 +14,7 @@ function flatten(nodes: Category[]): Category[] {
 /** Both languages for every URL, with hreflang alternates. */
 function entry(path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'], lastModified?: string | null): MetadataRoute.Sitemap[number] {
   return {
-    url: `${SITE_URL}${lp('bn', path)}`,
+    url: `${SITE_URL}${lp('en', path)}`,
     ...(lastModified ? { lastModified: new Date(lastModified) } : {}),
     changeFrequency,
     priority,

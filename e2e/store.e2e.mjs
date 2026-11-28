@@ -262,13 +262,13 @@ try {
   check('OTP password reset', Boolean(code));
 
   // ── English ───────────────────────────────────────────
-  await page.goto(BASE + '/en/products');
+  await page.goto(BASE + '/bn/products');
   await page.waitForSelector('main article');
-  check('english listing', (await page.locator('h1').textContent()) === 'All products' && (await page.locator('html').getAttribute('lang')) === 'en');
+  check('bangla listing', (await page.locator('h1').textContent()) === 'সব পণ্য' && (await page.locator('html').getAttribute('lang')) === 'bn');
   const href = await page.locator('main article a').first().getAttribute('href');
-  check('english links keep /en prefix', href?.startsWith('/en/products/'), href);
-  await page.goto(BASE + '/en/nope');
-  check('localized 404', (await page.locator('text=Page not found').count()) > 0);
+  check('bangla links keep /bn prefix', href?.startsWith('/bn/products/'), href);
+  await page.goto(BASE + '/bn/nope');
+  check('localized 404', (await page.locator('text=পেজটি পাওয়া যায়নি').count()) > 0);
 
   // ── Desktop cart side panel: keep adding while it's open (no backdrop) ──
   await page.goto(BASE + '/category/combo-packs');

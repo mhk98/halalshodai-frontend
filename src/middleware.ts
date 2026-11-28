@@ -2,16 +2,16 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 /**
  * Locale routing without a prefix for the default language:
- *   /products/x      → internally rewritten to /bn/products/x  (Bangla, default)
- *   /en/products/x   → served as-is                             (English)
- *   /bn/products/x   → 308 redirect to /products/x              (one canonical URL)
+ *   /products/x      → internally rewritten to /en/products/x  (English, default)
+ *   /bn/products/x   → served as-is                             (Bangla, customer's choice)
+ *   /en/products/x   → 308 redirect to /products/x              (one canonical URL)
  */
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
-  if (pathname === '/en' || pathname.startsWith('/en/')) return NextResponse.next();
+  if (pathname === '/bn' || pathname.startsWith('/bn/')) return NextResponse.next();
 
-  if (pathname === '/bn' || pathname.startsWith('/bn/')) {
+  if (pathname === '/en' || pathname.startsWith('/en/')) {
     const url = req.nextUrl.clone();
     url.pathname = pathname.slice(3) || '/';
     url.search = search;
@@ -19,7 +19,7 @@ export function middleware(req: NextRequest) {
   }
 
   const url = req.nextUrl.clone();
-  url.pathname = `/bn${pathname === '/' ? '' : pathname}`;
+  url.pathname = `/en${pathname === '/' ? '' : pathname}`;
   return NextResponse.rewrite(url);
 }
 

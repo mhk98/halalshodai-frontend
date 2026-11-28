@@ -27,7 +27,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
-  const lang = (isLang(params.lang) ? params.lang : 'bn') as Lang;
+  const lang = (isLang(params.lang) ? params.lang : 'en') as Lang;
   const s = await getSettings();
   const name = s.site_name || SITE_NAME;
   return {

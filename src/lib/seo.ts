@@ -23,7 +23,7 @@ export function pageMeta({ lang, path, title, description, image, type = 'websit
     description,
     alternates: {
       canonical: url,
-      languages: { 'bn-BD': `${SITE_URL}${lp('bn', path)}`, en: `${SITE_URL}${lp('en', path)}`, 'x-default': `${SITE_URL}${lp('bn', path)}` },
+      languages: { 'bn-BD': `${SITE_URL}${lp('bn', path)}`, en: `${SITE_URL}${lp('en', path)}`, 'x-default': `${SITE_URL}${lp('en', path)}` },
     },
     openGraph: {
       title,

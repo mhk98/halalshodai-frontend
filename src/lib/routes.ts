@@ -1,13 +1,13 @@
 import type { Lang } from '@/types';
 
 export const LANGS: Lang[] = ['bn', 'en'];
-export const DEFAULT_LANG: Lang = 'bn';
+export const DEFAULT_LANG: Lang = 'en';
 
 export const isLang = (v: string): v is Lang => (LANGS as string[]).includes(v);
 
 /**
- * Locale-aware path. Bangla (default) has no prefix: "/products/x".
- * English is prefixed: "/en/products/x".
+ * Locale-aware path. English (default) has no prefix: "/products/x".
+ * Bangla is prefixed: "/bn/products/x".
  */
 export function lp(lang: Lang, path = '/') {
   const clean = path.startsWith('/') ? path : `/${path}`;
