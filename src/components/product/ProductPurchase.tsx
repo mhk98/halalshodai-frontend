@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import clsx from 'clsx';
 import toast from 'react-hot-toast';
-import { Zap, CheckCircle2, XCircle } from 'lucide-react';
+import { Zap, CheckCircle2, XCircle, Truck } from 'lucide-react';
 import { useApp } from '@/components/providers/Providers';
 import { useCartStore } from '@/store/cart';
 import { track } from '@/lib/analytics';
@@ -80,6 +80,11 @@ export default function ProductPurchase({ product }: { product: ProductDetail })
         {inStock ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
         {inStock ? (stock <= 5 ? t('product.onlyLeft', { n: num(stock, lang) }) : t('product.inStock')) : t('product.outOfStock')}
       </p>
+      {product.freeShipping && (
+        <p className="inline-flex items-center gap-1.5 rounded-md bg-brand-50 px-2.5 py-1.5 text-sm font-semibold text-brand-700">
+          <Truck className="h-4 w-4" /> {t('product.freeShipping')}
+        </p>
+      )}
 
       {product.variants.length > 0 && (
         <div>

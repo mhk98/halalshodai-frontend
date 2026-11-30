@@ -236,9 +236,9 @@ export default function CheckoutPage() {
                 <label key={z.id} className={clsx('cursor-pointer rounded-lg border p-3 transition', zoneId === String(z.id) ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600' : 'border-gray-200 hover:border-brand-300')}>
                   <input type="radio" value={z.id} {...register('deliveryZoneId')} className="sr-only" />
                   <span className="block text-sm font-semibold text-gray-800">{ln(lang, z.name, z.nameBn)}</span>
-                  <span className="block text-sm text-brand-700">{money(z.charge, lang)}</span>
+                  <span className="block text-sm text-brand-700">{q?.freeShipping ? t('checkout.free') : money(z.charge, lang)}</span>
                   {z.estimatedDays && <span className="block text-xs text-gray-500">{z.estimatedDays}</span>}
-                  {z.freeDeliveryThreshold && <span className="mt-1 block text-xs text-earth-700">{t('checkout.freeAbove', { amount: money(z.freeDeliveryThreshold, lang) })}</span>}
+                  {z.freeDeliveryThreshold && !q?.freeShipping && <span className="mt-1 block text-xs text-earth-700">{t('checkout.freeAbove', { amount: money(z.freeDeliveryThreshold, lang) })}</span>}
                 </label>
               ))}
             </div>
@@ -306,7 +306,7 @@ export default function CheckoutPage() {
             )}
             <div className="flex justify-between">
               <dt className="text-gray-600">{t('checkout.delivery')}</dt>
-              <dd>{zoneId ? (q?.deliveryCharge === 0 ? <span className="font-medium text-brand-700">{t('checkout.free')}</span> : money(q?.deliveryCharge, lang)) : <span className="text-gray-400">{t('checkout.selectArea')}</span>}</dd>
+              <dd>{zoneId || q?.freeShipping ? (q?.deliveryCharge === 0 ? <span className="font-medium text-brand-700">{t('checkout.free')}</span> : money(q?.deliveryCharge, lang)) : <span className="text-gray-400">{t('checkout.selectArea')}</span>}</dd>
             </div>
             <div className="flex justify-between border-t pt-3 text-lg font-bold"><dt>{t('checkout.total')}</dt><dd>{money(q?.total ?? cart.subtotal, lang)}</dd></div>
           </dl>

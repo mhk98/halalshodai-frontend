@@ -256,7 +256,7 @@ export default function LandingOrderForm({ pageId, products, options }: { pageId
               <label key={z.id} className={clsx('cursor-pointer rounded-lg border p-3 transition', form.zone === String(z.id) ? 'border-[var(--lp)] ring-1 ring-[var(--lp)]' : 'border-gray-200 hover:border-gray-300')}>
                 <input type="radio" name="zone" value={z.id} checked={form.zone === String(z.id)} onChange={() => set('zone', String(z.id))} className="sr-only" />
                 <span className="block text-sm font-semibold text-gray-800">{ln(lang, z.name, z.nameBn)}</span>
-                <span className="block text-sm text-gray-600">{money(z.charge, lang)}</span>
+                <span className="block text-sm text-gray-600">{q?.freeShipping ? t('checkout.free') : money(z.charge, lang)}</span>
               </label>
             ))}
           </div>
@@ -300,7 +300,7 @@ export default function LandingOrderForm({ pageId, products, options }: { pageId
           <div className="flex justify-between"><dt className="text-gray-600">{t('cart.subtotal')}</dt><dd>{money(q?.subtotal ?? 0, lang)}</dd></div>
           <div className="flex justify-between">
             <dt className="text-gray-600">{t('checkout.delivery')}</dt>
-            <dd>{form.zone ? (q?.deliveryCharge === 0 ? t('checkout.free') : money(q?.deliveryCharge, lang)) : <span className="text-gray-400">{t('checkout.selectArea')}</span>}</dd>
+            <dd>{form.zone || q?.freeShipping ? (q?.deliveryCharge === 0 ? t('checkout.free') : money(q?.deliveryCharge, lang)) : <span className="text-gray-400">{t('checkout.selectArea')}</span>}</dd>
           </div>
           <div className="flex justify-between border-t pt-3 text-lg font-bold"><dt>{t('checkout.total')}</dt><dd>{money(q?.total ?? 0, lang)}</dd></div>
         </dl>

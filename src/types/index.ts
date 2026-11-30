@@ -36,6 +36,7 @@ export interface ProductCard {
   stock: number;
   unit?: string | null;
   hasVariants: boolean;
+  freeShipping?: boolean;
   variants: CardVariant[];
   avgRating: number;
   reviewCount: number;
@@ -65,6 +66,7 @@ export interface ProductDetail {
   inStock: boolean;
   unit?: string | null;
   hasVariants: boolean;
+  freeShipping?: boolean;
   avgRating: number;
   reviewCount: number;
   soldCount: number;
@@ -310,6 +312,8 @@ export interface Quote {
   discount: number;
   deliveryCharge: number;
   total: number;
+  /** The order has a free-shipping product: no delivery charge. */
+  freeShipping?: boolean;
   coupon: { code: string; description?: string | null; discount: number } | null;
   couponError: string | null;
 }

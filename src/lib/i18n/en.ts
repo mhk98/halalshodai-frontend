@@ -93,6 +93,7 @@ export const en = {
   'product.addToCartShort': 'Add to cart',
   'product.outOfStock': 'Out of stock',
   'product.inStock': 'In stock',
+  'product.freeShipping': 'Free delivery — no delivery charge',
   'product.onlyLeft': 'Only {n} left — order soon',
   'product.viewDetails': 'View details',
   'product.fromSize': 'From {size}',

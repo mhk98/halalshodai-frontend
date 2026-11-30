@@ -95,6 +95,7 @@ export const bn: Record<TKey, string> = {
   'product.addToCartShort': 'কার্টে যোগ',
   'product.outOfStock': 'স্টক শেষ',
   'product.inStock': 'স্টকে আছে',
+  'product.freeShipping': 'ফ্রি ডেলিভারি — কোনো ডেলিভারি চার্জ নেই',
   'product.onlyLeft': 'মাত্র {n}টি বাকি — দ্রুত অর্ডার করুন',
   'product.viewDetails': 'বিস্তারিত দেখুন',
   'product.fromSize': '{size} থেকে শুরু',
